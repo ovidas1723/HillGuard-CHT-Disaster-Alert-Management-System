@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+  <div><p class="page-eyebrow"><i class="bi bi-person-check-fill me-1"></i> Resident Workspace</p><h1 class="page-title">Your Area Alerts</h1><p class="page-subtitle">{{ session_user.name }} · {{ session_user.district }}, {{ session_user.area }}. These alerts have been verified for your location.</p></div>
+  <span class="badge bg-success"><i class="bi bi-patch-check-fill me-1"></i>Verified updates</span>
+</div>
+
+{% if alerts %}
+<div class="row g-4">
+  {% for alert in alerts %}
+    <div class="col-lg-6">
+      <article class="card h-100 alert-card severity-{{ alert.severity|lower }}">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-2"><span class="badge bg-danger"><i class="bi bi-exclamation-triangle-fill me-1"></i>{{ alert.severity }}</span><span class="badge bg-success"><i class="bi bi-check2-circle me-1"></i>Approved</span></div>
+          <h3 class="h4 fw-bold mb-3">{{ alert.title }}</h3>
+          <div class="detail-grid">
+            <div class="detail-item"><span class="detail-label">Authority</span><span class="detail-value">{{ alert.org_name }}</span></div>
+            <div class="detail-item"><span class="detail-label">Disaster Type</span><span class="detail-value">{{ alert.disaster_type }}</span></div>
+            <div class="detail-item"><span class="detail-label">Affected Area</span><span class="detail-value">{{ alert.district }}, {{ alert.area }}</span></div>
+            <div class="detail-item"><span class="detail-label">Emergency Contact</span><span class="detail-value"><i class="bi bi-telephone-fill text-danger me-1"></i>{{ alert.emergency_contact }}</span></div>
+          </div>
+          <div class="content-box"><div class="content-box-title"><i class="bi bi-card-text"></i> Description</div><div class="pre-line">{{ alert.description }}</div></div>
+          <div class="content-box"><div class="content-box-title"><i class="bi bi-shield-check"></i> Safety Instruction</div><div class="pre-line">{{ alert.safety_instruction }}</div></div>
+          <p class="small text-muted mt-3 mb-0"><i class="bi bi-clock-history me-1"></i>Approved at: {{ alert.approved_at }}</p>
+        </div>
+      </article>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card"><div class="empty-state"><div class="empty-icon"><i class="bi bi-bell-slash"></i></div><h5>No approved alerts for your area</h5><p>There are currently no verified emergency notices for {{ session_user.district }}, {{ session_user.area }}.</p></div></div>
+{% endif %}
+{% endblock %}

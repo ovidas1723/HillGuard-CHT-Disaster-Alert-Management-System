@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><p class="page-eyebrow"><i class="bi bi-shield-lock-fill me-1"></i> Control Centre</p><h1 class="page-title">Admin Dashboard</h1><p class="page-subtitle">Review incoming alerts, verify their evidence, and manage community notification activity.</p></div><span class="badge status-pending"><i class="bi bi-hourglass-split me-1"></i>{{ stats.pending }} pending review</span></div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md col-sm-6"><div class="card stat-card h-100"><div class="card-body"><div><h6>Pending</h6><h3>{{ stats.pending }}</h3></div><span class="stat-icon"><i class="bi bi-hourglass-split"></i></span></div></div></div>
+  <div class="col-md col-sm-6"><div class="card stat-card green h-100"><div class="card-body"><div><h6>Approved</h6><h3>{{ stats.approved }}</h3></div><span class="stat-icon"><i class="bi bi-check2-circle"></i></span></div></div></div>
+  <div class="col-md col-sm-6"><div class="card stat-card red h-100"><div class="card-body"><div><h6>Rejected</h6><h3>{{ stats.rejected }}</h3></div><span class="stat-icon"><i class="bi bi-x-octagon"></i></span></div></div></div>
+  <div class="col-md col-sm-6"><div class="card stat-card purple h-100"><div class="card-body"><div><h6>Users</h6><h3>{{ stats.users }}</h3></div><span class="stat-icon"><i class="bi bi-people"></i></span></div></div></div>
+  <div class="col-md col-sm-6"><div class="card stat-card orange h-100"><div class="card-body"><div><h6>Authorities</h6><h3>{{ stats.authorities }}</h3></div><span class="stat-icon"><i class="bi bi-buildings"></i></span></div></div></div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header d-flex align-items-center justify-content-between gap-3"><span><i class="bi bi-clipboard2-check text-success me-2"></i>Pending Alerts for Verification</span><span class="badge status-pending">Action required</span></div>
+  <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Alert</th><th>Authority</th><th>Type</th><th>Location</th><th>Severity</th><th>Action</th></tr></thead><tbody>
+    {% for alert in pending_alerts %}
+    <tr><td class="table-title">{{ alert.title }}</td><td><strong>{{ alert.org_name }}</strong><br><small class="text-muted">{{ alert.verification_status }}</small></td><td>{{ alert.disaster_type }}</td><td><i class="bi bi-geo-alt text-success me-1"></i>{{ alert.district }}<br><small class="text-muted ms-3">{{ alert.area }}</small></td><td><span class="badge bg-danger">{{ alert.severity }}</span></td><td><a class="btn btn-sm btn-primary" href="{{ url_for('admin_alert_details', alert_id=alert.id) }}"><i class="bi bi-search"></i> Verify</a></td></tr>
+    {% else %}
+    <tr><td colspan="6"><div class="empty-state py-4"><div class="empty-icon"><i class="bi bi-clipboard-check"></i></div><h5>All caught up</h5><p>No pending alerts require verification at this moment.</p></div></td></tr>
+    {% endfor %}
+  </tbody></table></div>
+</div>
+
+<div class="card"><div class="card-header"><i class="bi bi-clock-history text-success me-2"></i>Recent Alert Activity</div><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Alert</th><th>Authority</th><th>District</th><th>Status</th><th>Created</th></tr></thead><tbody>
+  {% for alert in recent_alerts %}<tr><td class="table-title">{{ alert.title }}</td><td>{{ alert.org_name }}</td><td><i class="bi bi-geo-alt text-success me-1"></i>{{ alert.district }}</td><td><span class="badge status-{{ alert.status|lower }}">{{ alert.status }}</span></td><td class="small text-muted">{{ alert.created_at }}</td></tr>{% else %}<tr><td colspan="5" class="text-center text-muted py-4">No recent alerts.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

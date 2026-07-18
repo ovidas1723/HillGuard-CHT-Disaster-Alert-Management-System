@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="col-md-8 col-lg-6">
+    <div class="card auth-card">
+      <div class="card-body">
+        <div class="auth-icon"><i class="bi bi-shield-lock-fill"></i></div>
+        <div class="text-center mb-4"><h2 class="auth-title">Welcome back</h2><p class="auth-subtitle mb-0">Sign in to access your HillGuard workspace.</p></div>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Account Type</label>
+            <div class="input-group"><span class="input-group-text"><i class="bi bi-person-badge"></i></span><select name="account_type" class="form-select" required><option value="user">Admin / User</option><option value="authority">Authority</option></select></div>
+          </div>
+          <div class="mb-3"><label class="form-label">Email Address</label><div class="input-group"><span class="input-group-text"><i class="bi bi-envelope"></i></span><input type="email" name="email" class="form-control" placeholder="Enter your email" required></div></div>
+          <div class="mb-4"><label class="form-label">Password</label><div class="input-group"><span class="input-group-text"><i class="bi bi-key"></i></span><input type="password" name="password" class="form-control" placeholder="Enter your password" required></div></div>
+          <button class="btn btn-primary w-100"><i class="bi bi-box-arrow-in-right"></i> Login to HillGuard</button>
+        </form>
+        <div class="demo-creds">
+          <div class="demo-creds-title"><i class="bi bi-info-circle"></i> Demo Accounts</div>
+          <div class="credential-row"><strong>Admin</strong><span>admin@chtalert.com / admin123</span></div>
+          <div class="credential-row"><strong>Authority</strong><span>rangamati.weather@chtalert.com / authority123</span></div>
+          <div class="credential-row"><strong>User</strong><span>user.rangamati@gmail.com / user123</span></div>
+        </div>
+        <p class="text-center small text-muted mt-4 mb-0">New resident? <a class="fw-bold text-decoration-none" href="{{ url_for('register') }}">Create a user account</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

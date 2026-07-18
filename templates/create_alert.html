@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><p class="page-eyebrow"><i class="bi bi-send-fill me-1"></i> Official Submission</p><h1 class="page-title">Create Disaster Alert</h1><p class="page-subtitle">Submit a clear, evidence-supported alert for {{ authority.district }}. It will be reviewed by an administrator before notification delivery.</p></div><a href="{{ url_for('authority_dashboard') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to Dashboard</a></div>
+<div class="row justify-content-center"><div class="col-xl-10"><div class="card"><div class="card-body p-lg-4">
+  <div class="info-banner mb-4"><i class="bi bi-shield-check"></i><span><strong>Authority scope:</strong> {{ authority.org_name }} can create alerts only for {{ authority.district }}. Add exact instructions and evidence to support a faster review.</span></div>
+  <form method="post" enctype="multipart/form-data">
+    <div class="row g-3">
+      <div class="col-md-8"><label class="form-label">Alert Title</label><input type="text" name="title" class="form-control" placeholder="Example: Heavy Rainfall and Landslide Warning" required></div>
+      <div class="col-md-4"><label class="form-label">Severity</label><select name="severity" class="form-select" required><option value="Low">Low</option><option value="Medium">Medium</option><option value="High">High</option><option value="Critical">Critical</option></select></div>
+      <div class="col-md-4"><label class="form-label">Authority District</label><input class="form-control" value="{{ authority.district }}" readonly></div>
+      <div class="col-md-4"><label class="form-label">Affected Area</label><select name="area" class="form-select" required>{% for area in areas %}<option value="{{ area }}">{{ area }}</option>{% endfor %}</select></div>
+      <div class="col-md-4"><label class="form-label">Disaster Type</label><select name="disaster_type" class="form-select" required>{% for dtype in allowed_types %}<option value="{{ dtype }}">{{ dtype }}</option>{% endfor %}</select></div>
+      <div class="col-12"><label class="form-label">Description</label><textarea name="description" class="form-control" rows="4" placeholder="Describe what happened, where it is happening, and the immediate risk to residents." required></textarea></div>
+      <div class="col-12"><label class="form-label">Safety Instruction</label><textarea name="safety_instruction" class="form-control" rows="3" placeholder="Example: Avoid hill roads, stay in a safe shelter, and call the emergency number when needed." required></textarea></div>
+      <div class="col-md-6"><label class="form-label">Emergency Contact</label><input type="text" name="emergency_contact" class="form-control" value="999" required></div>
+      <div class="col-md-6"><label class="form-label">Evidence File <span class="text-muted fw-normal">(optional)</span></label><input type="file" name="evidence_file" class="form-control" accept=".png,.jpg,.jpeg,.pdf,.doc,.docx"></div>
+      <div class="col-12"><label class="form-label">Evidence / Report Text <span class="text-muted fw-normal">(optional)</span></label><textarea name="evidence_text" class="form-control" rows="3" placeholder="Official report summary, field observation, rainfall data, emergency report, or other supporting information."></textarea></div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-4"><button class="btn btn-primary"><i class="bi bi-send-check"></i> Submit for Admin Approval</button><a href="{{ url_for('authority_dashboard') }}" class="btn btn-outline-secondary">Cancel</a></div>
+  </form>
+</div></div></div></div>
+{% endblock %}

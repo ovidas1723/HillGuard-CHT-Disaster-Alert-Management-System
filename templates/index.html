@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero text-white mb-5">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <span class="hero-kicker"><i class="bi bi-broadcast-pin"></i> CHT Community Safety Network</span>
+      <h1 class="display-4">Fast, verified alerts when your community needs them most.</h1>
+      <p class="lead mb-3">HillGuard connects authorities, administrators, and residents across Rangamati, Khagrachhari, and Bandarban through an organised disaster-response platform.</p>
+      <p class="hero-copy mb-4">Each alert is reviewed for authority identity, location, disaster type, supporting evidence, and live weather context before notifications reach people in affected areas.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('login') }}" class="btn btn-light btn-lg"><i class="bi bi-box-arrow-in-right"></i> Access System</a>
+        <a href="{{ url_for('register') }}" class="btn btn-outline-light btn-lg"><i class="bi bi-person-plus"></i> Create Account</a>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card glass-card">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center gap-2 mb-3"><span class="brand-mark"><i class="bi bi-shield-check"></i></span><div><h5 class="mb-0 fw-bold">Built for clear action</h5><small class="text-muted">From report to response</small></div></div>
+          <ul class="feature-list">
+            <li><i class="bi bi-buildings"></i> Verified authority reports</li>
+            <li><i class="bi bi-clipboard2-check"></i> Admin review workflow</li>
+            <li><i class="bi bi-cloud-sun"></i> Live weather support</li>
+            <li><i class="bi bi-geo-alt"></i> Area-based notifications</li>
+          </ul>
+          <div class="hero-mini-stat"><strong><i class="bi bi-lightning-charge-fill"></i></strong><span>Focused on fast, accurate emergency communication.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+  <h2 class="section-heading mb-0"><i class="bi bi-megaphone-fill heading-icon"></i> Latest Approved Alerts</h2>
+  <span class="small text-muted"><i class="bi bi-patch-check me-1"></i>Verified alerts only</span>
+</div>
+{% if recent_alerts %}
+  <div class="row g-4">
+    {% for alert in recent_alerts %}
+      <div class="col-md-6 col-lg-4">
+        <article class="card h-100 alert-card severity-{{ alert.severity|lower }}">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center gap-2">
+              <span class="badge bg-danger"><i class="bi bi-exclamation-triangle-fill me-1"></i>{{ alert.severity }}</span>
+              <span class="alert-meta"><i class="bi bi-geo-alt-fill"></i>{{ alert.district }}</span>
+            </div>
+            <h5 class="card-title">{{ alert.title }}</h5>
+            <div class="alert-meta mb-2"><i class="bi bi-cloud-lightning-rain"></i>{{ alert.disaster_type }}</div>
+            <div class="alert-meta"><i class="bi bi-pin-map-fill"></i>{{ alert.area }}</div>
+            <div class="safety-note"><strong><i class="bi bi-shield-check me-1"></i>Safety instruction</strong><br><span class="pre-line">{{ alert.safety_instruction }}</span></div>
+            <p class="small text-muted mb-0 mt-3"><i class="bi bi-building me-1"></i>{{ alert.org_name }}</p>
+          </div>
+        </article>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card"><div class="empty-state"><div class="empty-icon"><i class="bi bi-inbox"></i></div><h5>No approved alerts yet</h5><p>Verified safety updates will appear here as soon as they are published.</p></div></div>
+{% endif %}
+{% endblock %}

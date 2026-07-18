@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><p class="page-eyebrow"><i class="bi bi-people-fill me-1"></i> Community Directory</p><h1 class="page-title">Registered Users</h1><p class="page-subtitle">Residents receiving area-specific disaster notifications through HillGuard.</p></div></div>
+<div class="card"><div class="card-header"><i class="bi bi-person-lines-fill text-success me-2"></i>User Accounts</div><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>User</th><th>Contact</th><th>District</th><th>Area</th><th>Created</th></tr></thead><tbody>
+{% for user in users %}<tr><td class="table-title">{{ user.name }}</td><td><div>{{ user.email }}</div><small class="text-muted">{{ user.phone or 'No phone number' }}</small></td><td><i class="bi bi-geo-alt text-success me-1"></i>{{ user.district }}</td><td>{{ user.area }}</td><td class="small text-muted">{{ user.created_at }}</td></tr>{% else %}<tr><td colspan="5"><div class="empty-state py-4"><div class="empty-icon"><i class="bi bi-people"></i></div><h5>No registered users</h5><p>New residents will appear here after account creation.</p></div></td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

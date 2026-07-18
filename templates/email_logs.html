@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><div><p class="page-eyebrow"><i class="bi bi-envelope-check-fill me-1"></i> Delivery Monitor</p><h1 class="page-title">Email Notification Logs</h1><p class="page-subtitle">Review delivery records for alerts distributed to registered residents.</p></div></div>
+<div class="info-banner mb-4"><i class="bi bi-info-circle-fill"></i><span>If SMTP is not configured, messages are safely stored as <strong>simulated</strong> logs for demonstration purposes.</span></div>
+<div class="card"><div class="card-header"><i class="bi bi-send-check text-success me-2"></i>Notification History</div><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Alert</th><th>Recipient</th><th>Email</th><th>Status</th><th>Message</th><th>Time</th></tr></thead><tbody>
+{% for log in logs %}<tr><td class="table-title">{{ log.title }}</td><td>{{ log.name }}</td><td>{{ log.email }}</td><td>{% if log.status == 'Sent' %}<span class="badge bg-success"><i class="bi bi-check2-circle me-1"></i>Sent</span>{% elif log.status == 'Failed' %}<span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i>Failed</span>{% else %}<span class="badge bg-secondary"><i class="bi bi-cpu me-1"></i>Simulated</span>{% endif %}</td><td class="small text-muted">{{ log.message }}</td><td class="small text-muted">{{ log.sent_at }}</td></tr>{% else %}<tr><td colspan="6"><div class="empty-state py-4"><div class="empty-icon"><i class="bi bi-envelope"></i></div><h5>No email logs yet</h5><p>Notification delivery records will appear after an alert is approved.</p></div></td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
